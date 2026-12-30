@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" role="img" aria-label="Build pipeline">
+  <style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#fff;font-size:20px;text-anchor:middle}
+    .flow{stroke:#ffd166;stroke-width:4;stroke-dasharray:8 10;animation:f 1s linear infinite}
+    @keyframes f{to{stroke-dashoffset:-18}}
+    @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+  <rect width="1200" height="180" rx="20" fill="#0e0e11"/>
+  <path class="flow" d="M230 90H290M470 90H530M710 90H770M950 90H1010"/>
+  <g fill="#1b1b22" stroke="#5b8cff" stroke-width="2">
+    <rect x="50" y="55" width="180" height="70" rx="12"/><rect x="290" y="55" width="180" height="70" rx="12"/>
+    <rect x="530" y="55" width="180" height="70" rx="12"/><rect x="770" y="55" width="180" height="70" rx="12"/>
+    <rect x="1010" y="55" width="150" height="70" rx="12"/>
+  </g>
+  <text x="140" y="97">Markdown</text><text x="380" y="97">Project sync</text>
+  <text x="620" y="97">Next.js build</text><text x="860" y="97">Static out/</text><text x="1085" y="97">Deploy</text>
+</svg>

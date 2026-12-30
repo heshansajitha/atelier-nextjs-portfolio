@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="System Architecture and Build Pipeline">
+  <defs>
+    <linearGradient id="a-g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ff7a45"/><stop offset="50%" stop-color="#ffd166"/><stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .flow{stroke:url(#a-g);stroke-width:2.5;stroke-dasharray:8 10;fill:none;animation:f 1.2s linear infinite}
+    @keyframes f{to{stroke-dashoffset:-18}}
+    @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+
+  <rect width="1200" height="320" rx="20" fill="#0b0b0f"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <!-- Animated Connector Paths -->
+  <path class="flow" d="M295 75H420 M295 160H420 M295 245H420"/>
+  <path class="flow" d="M780 75H905 M780 160H905 M780 245H905"/>
+
+  <!-- Left Column: Inputs -->
+  <g transform="translate(45,45)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#2c2c3c"/>
+    <text class="mono" x="18" y="25" fill="#ffd166" font-size="11">01 // CONFIG LAYER</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">portfolio · theme · seo.ts</text>
+  </g>
+  <g transform="translate(45,130)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#2c2c3c"/>
+    <text class="mono" x="18" y="25" fill="#ffd166" font-size="11">02 // CONTENT LAYER</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">work/*.md · writing/*.md</text>
+  </g>
+  <g transform="translate(45,215)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#2c2c3c"/>
+    <text class="mono" x="18" y="25" fill="#ffd166" font-size="11">03 // RAW ASSETS</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">assets-src/ · build-assets.ts</text>
+  </g>
+
+  <!-- Center Column: Core Engine -->
+  <g transform="translate(420,45)">
+    <rect width="360" height="230" rx="16" fill="#12131c" stroke="url(#a-g)" stroke-width="2"/>
+    <text class="mono" x="180" y="34" fill="#ffd166" font-size="11" text-anchor="middle" letter-spacing="2">ATELIER BUILD ENGINE</text>
+    <rect x="24" y="54" width="312" height="44" rx="8" fill="#1b1c29" stroke="#2f3247"/>
+    <text class="sans" x="180" y="81" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Next.js App Router + Strict TS</text>
+    <rect x="24" y="110" width="312" height="44" rx="8" fill="#1b1c29" stroke="#2f3247"/>
+    <text class="sans" x="180" y="137" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Lazy Three.js + Tailwind CSS</text>
+    <rect x="24" y="166" width="312" height="44" rx="8" fill="#1b1c29" stroke="#2f3247"/>
+    <text class="sans" x="180" y="193" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Sync Extractor + Drizzle Schema</text>
+  </g>
+
+  <!-- Right Column: Outputs -->
+  <g transform="translate(905,45)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#5b8cff" stroke-opacity=".5"/>
+    <text class="mono" x="18" y="25" fill="#5b8cff" font-size="11">OUTPUT // STATIC</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">out/ HTML + Optimized WebP</text>
+  </g>
+  <g transform="translate(905,130)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#5b8cff" stroke-opacity=".5"/>
+    <text class="mono" x="18" y="25" fill="#5b8cff" font-size="11">OUTPUT // DISCOVERY</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">llms.txt · rss.xml · sitemap</text>
+  </g>
+  <g transform="translate(905,215)">
+    <rect width="250" height="60" rx="12" fill="#14141d" stroke="#5b8cff" stroke-opacity=".5"/>
+    <text class="mono" x="18" y="25" fill="#5b8cff" font-size="11">OUTPUT // DEPLOY</text>
+    <text class="sans" x="18" y="45" fill="#fff" font-size="14" font-weight="600">GitHub Pages · Vercel · CF</text>
+  </g>
+</svg>

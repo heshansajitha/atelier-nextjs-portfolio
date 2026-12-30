@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome == 'success' }}
+      base_path: ${{ steps.pages.outputs.base_path || steps.fallback.outputs.base_path }}
+      origin: ${{ steps.pages.outputs.origin || steps.fallback.outputs.origin }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # Pages must be enabled once by hand (Settings > Pages > Source:
+      # GitHub Actions). configure-pages cannot create the site with the
+      # default GITHUB_TOKEN, so if it is not enabled yet we warn, build
+      # with fallback URLs, and skip the deploy job below.
+      - id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v6
+      - id: fallback
+        if: steps.pages.outcome != 'success'
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          owner_lc=$(printf "%s" "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')
+          name_lc=$(printf "%s" "$REPO_NAME" | tr '[:upper:]' '[:lower:]')
+          if [ "$name_lc" = "$owner_lc.github.io" ]; then
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/$REPO_NAME" >> "$GITHUB_OUTPUT"
+          fi
+          echo "origin=https://$owner_lc.github.io" >> "$GITHUB_OUTPUT"
+          echo "::warning title=GitHub Pages is not enabled yet::Build uses fallback project-site URLs and deployment will be skipped. One-time setup: Settings > Pages > Source: GitHub Actions, then re-run this workflow."
+          {
+            echo "### GitHub Pages is not enabled yet"
+            echo ""
+            echo "The production build succeeded, but deployment was skipped because GitHub Pages is not enabled for this repository yet (configure-pages cannot create the site with the default GITHUB_TOKEN)."
+            echo ""
+            echo "One-time setup: open [Settings > Pages](https://github.com/$GITHUB_REPOSITORY/settings/pages), set **Source** to **GitHub Actions**, then re-run this workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: npm ci
+      - run: npm run build
+        env:
+          STATIC_EXPORT: "true"
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path || steps.fallback.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin || steps.fallback.outputs.origin }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

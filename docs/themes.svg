@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Three Theme Presets">
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .pulse{animation:p 3.5s ease-in-out infinite}
+    @keyframes p{0%,100%{opacity:.95}50%{opacity:.45}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="1200" height="280" rx="20" fill="#0b0b0f"/>
+  <rect x="1" y="1" width="1198" height="278" rx="19" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <!-- Card 1: Atelier -->
+  <g transform="translate(45,30)">
+    <rect width="350" height="220" rx="16" fill="#121110" stroke="#ffd166" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="5" fill="#ff5f56"/><circle cx="42" cy="24" r="5" fill="#ffbd2e"/><circle cx="60" cy="24" r="5" fill="#27c93f"/>
+    <text class="mono" x="326" y="28" fill="#ffd166" font-size="11" text-anchor="end">PRESET 01</text>
+    <text class="sans" x="24" y="72" fill="#fafaf9" font-size="24" font-weight="700">Atelier</text>
+    <text class="sans" x="24" y="96" fill="#a8a29e" font-size="13">Warm editorial ink &amp; amber accent</text>
+    <rect x="24" y="122" width="302" height="44" rx="8" fill="#1c1917" stroke="#292524"/>
+    <rect class="pulse" x="36" y="136" width="110" height="16" rx="4" fill="#ffd166"/>
+    <rect x="158" y="138" width="80" height="12" rx="4" fill="#44403c"/>
+    <circle cx="36" cy="192" r="9" fill="#0c0a09" stroke="#57534e"/><circle cx="60" cy="192" r="9" fill="#ffd166"/><circle cx="84" cy="192" r="9" fill="#ff7a45"/>
+    <text class="mono" x="326" y="196" fill="#78716c" font-size="11" text-anchor="end">theme: "atelier"</text>
+  </g>
+
+  <!-- Card 2: Cobalt -->
+  <g transform="translate(425,30)">
+    <rect width="350" height="220" rx="16" fill="#09111f" stroke="#5b8cff" stroke-opacity=".5" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="5" fill="#ff5f56"/><circle cx="42" cy="24" r="5" fill="#ffbd2e"/><circle cx="60" cy="24" r="5" fill="#27c93f"/>
+    <text class="mono" x="326" y="28" fill="#5b8cff" font-size="11" text-anchor="end">PRESET 02</text>
+    <text class="sans" x="24" y="72" fill="#f0f6ff" font-size="24" font-weight="700">Cobalt</text>
+    <text class="sans" x="24" y="96" fill="#94a3b8" font-size="13">Crisp engineering slate &amp; electric blue</text>
+    <rect x="24" y="122" width="302" height="44" rx="8" fill="#0f1b33" stroke="#1e293b"/>
+    <rect class="pulse" x="36" y="136" width="110" height="16" rx="4" fill="#5b8cff"/>
+    <rect x="158" y="138" width="80" height="12" rx="4" fill="#334155"/>
+    <circle cx="36" cy="192" r="9" fill="#09111f" stroke="#334155"/><circle cx="60" cy="192" r="9" fill="#5b8cff"/><circle cx="84" cy="192" r="9" fill="#38bdf8"/>
+    <text class="mono" x="326" y="196" fill="#64748b" font-size="11" text-anchor="end">theme: "cobalt"</text>
+  </g>
+
+  <!-- Card 3: Graphite -->
+  <g transform="translate(805,30)">
+    <rect width="350" height="220" rx="16" fill="#131316" stroke="#a1a1aa" stroke-opacity=".4" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="5" fill="#ff5f56"/><circle cx="42" cy="24" r="5" fill="#ffbd2e"/><circle cx="60" cy="24" r="5" fill="#27c93f"/>
+    <text class="mono" x="326" y="28" fill="#d4d4d8" font-size="11" text-anchor="end">PRESET 03</text>
+    <text class="sans" x="24" y="72" fill="#ffffff" font-size="24" font-weight="700">Graphite</text>
+    <text class="sans" x="24" y="96" fill="#a1a1aa" font-size="13">Minimal Swiss monochrome &amp; sharp contrast</text>
+    <rect x="24" y="122" width="302" height="44" rx="8" fill="#1c1c21" stroke="#27272a"/>
+    <rect class="pulse" x="36" y="136" width="110" height="16" rx="4" fill="#e4e4e7"/>
+    <rect x="158" y="138" width="80" height="12" rx="4" fill="#3f3f46"/>
+    <circle cx="36" cy="192" r="9" fill="#09090b" stroke="#52525b"/><circle cx="60" cy="192" r="9" fill="#e4e4e7"/><circle cx="84" cy="192" r="9" fill="#71717a"/>
+    <text class="mono" x="326" y="196" fill="#71717a" font-size="11" text-anchor="end">theme: "graphite"</text>
+  </g>
+</svg>
